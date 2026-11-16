@@ -32,7 +32,7 @@ PYTHON := $(shell command -v python3 > /dev/null 2>&1 && echo python3 || echo py
 #---------------------------------------------------------------------------------
 # TARGET	Defined below
 BUILD		:=	build
-SOURCES		:=	$(sort $(dir $(wildcard src/*/ src/ ../shared/)))
+SOURCES		:=	$(sort $(dir $(shell find src ../shared -type f 2> /dev/null)))
 DATA		:=	data
 INCLUDES	:=	include $(SOURCES)
 #ROMFS		:=	romfs
