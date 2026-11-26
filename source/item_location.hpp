@@ -27,6 +27,9 @@ enum class ItemLocationType {
     GrottoScrub,
     Delayed,
     TempleReward,
+    // Marks end of locations mapped to real Item Overrides
+    _ItemLocEnd_ = TempleReward,
+    EnemyDrop,
     HintStone,
     OtherHint,
 };
@@ -113,6 +116,7 @@ class ItemLocation {
     ItemLocation() = default;
 
     static void InitTable(void);
+    static void InitEnemyDrops(void);
 
     static ItemLocation& Get(LocationKey locKey) {
         return table[locKey];

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "s_enemizer.h"
+
 #include <3ds.h>
 
 using HintKey     = u32;
@@ -1232,6 +1234,10 @@ typedef enum Key {
     GANONS_CASTLE_MQ_DEKU_SCRUB_RIGHT,
     // GANON'S_CASTLE_SHARED
     GANONS_TOWER_BOSS_KEY_CHEST,
+
+    // Reserved indices for enemy drop shuffle item locations.
+    ENEMY_DROP_FIRST,
+    ENEMY_DROP_LAST = ENEMY_DROP_FIRST + ENEMY_OVERRIDES_MAX,
 
     ////EVENTS_AND_DROPS
     PIERRE,
