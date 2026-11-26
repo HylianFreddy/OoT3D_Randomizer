@@ -656,11 +656,6 @@ static void Gfx_DrawEnemyLocations(void) {
             break;
         }
         EnemyOverride* enemy = &rEnemyOverrides[enemyBaseIdx + curEnemyIdx];
-        // Don't show duplicated layers
-        if ((enemy->scene == SCENE_HYRULE_FIELD && enemy->layer == 1) ||
-            (enemy->scene == SCENE_GRAVEYARD && enemy->layer == 3)) {
-            break;
-        }
 
         u32 posY = listTopY + ((SPACING_SMALL_Y + 1) * lineIdx * 2);
 

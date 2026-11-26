@@ -87,7 +87,6 @@ void InitEnemyLocations(void);
 void InitEnemyLocations_Overworld(void);
 void InitEnemyLocations_Dungeons_Vanilla(void);
 void InitEnemyLocations_Dungeons_MQ(void);
-void AddDuplicateLocations(void);
 void RandomizeEnemies(void);
 void FillPatchOverrides(std::vector<EnemyOverride>& enemyOverrides);
 
