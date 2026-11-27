@@ -27,8 +27,6 @@ enum class ItemLocationType {
     GrottoScrub,
     Delayed,
     TempleReward,
-    // Marks end of locations mapped to real Item Overrides
-    _ItemLocEnd_ = TempleReward,
     EnemyDrop,
     HintStone,
     OtherHint,
@@ -146,10 +144,6 @@ class ItemLocation {
 
     u8 GetFlag() const {
         return flag;
-    }
-
-    bool IsMappedToItemOverride() const {
-        return type <= ItemLocationType::_ItemLocEnd_;
     }
 
     bool IsAddedToPool() const {

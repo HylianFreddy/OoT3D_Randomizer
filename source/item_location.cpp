@@ -42,6 +42,7 @@ void ItemLocation::InitTable() {
     }
 }
 
+// Define item locations and location access conditions for the current seed's enemy drops.
 void ItemLocation::InitEnemyDrops(void) {
     using namespace Enemizer;
 
@@ -66,6 +67,7 @@ void ItemLocation::InitEnemyDrops(void) {
                         SpoilerCollectionCheck(),
                         SpoilerCollectionCheckGroup::GROUP_NO_GROUP,
                     };
+                    AddLocation(locKey);
                     enemyIdx++;
                     sceneEnemyIdx++;
                 }
@@ -75,8 +77,8 @@ void ItemLocation::InitEnemyDrops(void) {
 }
 
 void ItemLocation::OnInit(void) {
-    if (!IsMappedToItemOverride()) {
-        return; // Ignore locations not mapped to Item Overrides
+    if (type >= ItemLocationType::HintStone) {
+        return; // Ignore hint reachability locations
     }
 
     sInitializedItemLocations++;
@@ -259,10 +261,7 @@ void AddExcludedOptions() {
 void CreateItemOverrides() {
     PlacementLog_Msg("NOW CREATING OVERRIDES\n\n");
     for (LocationKey locKey : allLocations) {
-        auto loc = Location(locKey);
-        if (!loc->IsMappedToItemOverride()) {
-            continue;
-        }
+        auto loc               = Location(locKey);
         ItemOverride_Value val = ItemTable(loc->GetPlacedItemKey()).Value();
         // If this is an ice trap in a shop, change the name based on what the model will look like
         if (loc->GetPlacedItemKey() == ICE_TRAP && loc->IsCategory(Category::cShop)) {
