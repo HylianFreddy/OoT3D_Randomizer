@@ -127,6 +127,7 @@ class ItemLocation {
         key.scene = scene;
         key.type  = static_cast<u8>(type); // TODO make sure these match up
         key.flag  = flag;
+        key.extra = extra;
         return key;
     }
 
@@ -298,8 +299,9 @@ class ItemLocation {
   private:
     static std::array<ItemLocation, KEY_ENUM_MAX> table;
 
-    u8 scene;
     ItemLocationType type;
+    u8 scene;
+    u8 extra;
     u8 flag;
     bool checked = false;
 
@@ -442,6 +444,17 @@ class ItemLocation {
         table[locKey] =
             ItemLocation{ 0xFF,        ItemLocationType::TempleReward, flag, std::move(name), locKey,
                           vanillaItem, std::move(categories),          0,    collectionCheck, collectionCheckGroup };
+    }
+
+    static void
+    EnemyDrop(LocationKey locKey, u8 scene, u8 layer, u8 room, u8 entry, std::string&& name,
+              std::vector<Category>&& categories, SpoilerCollectionCheck collectionCheck = SpoilerCollectionCheck(),
+              SpoilerCollectionCheckGroup collectionCheckGroup = SpoilerCollectionCheckGroup::GROUP_NO_GROUP) {
+        ItemLocation loc{ scene,       ItemLocationType::EnemyDrop, entry, std::move(name), locKey,
+                          GREEN_RUPEE, std::move(categories),       0,     collectionCheck, collectionCheckGroup };
+        // 2 bits for layer, 6 for room
+        loc.extra     = (layer << 6) & room;
+        table[locKey] = loc;
     }
 
     static void OtherHint(LocationKey locKey, u8 flag, std::string&& name) {

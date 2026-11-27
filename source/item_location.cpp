@@ -48,28 +48,16 @@ void ItemLocation::InitEnemyDrops(void) {
 
     s32 enemyIdx = 0;
     for (auto& scene : enemyLocations) {
-        u8 sceneEnemyIdx = 0;
         for (auto& layer : scene.second) {
             for (auto& room : layer.second) {
                 for (auto& entry : room.second) {
                     LocationKey locKey = ENEMY_DROP_FIRST + enemyIdx;
                     std::string name   = "Enemy " + std::to_string(scene.first) + " " + std::to_string(layer.first) +
                                        " " + std::to_string(room.first) + " " + std::to_string(entry.first);
-                    table[locKey] = ItemLocation{
-                        scene.first,
-                        ItemLocationType::EnemyDrop,
-                        sceneEnemyIdx,
-                        name,
-                        locKey,
-                        GREEN_RUPEE,
-                        {},
-                        0,
-                        SpoilerCollectionCheck(),
-                        SpoilerCollectionCheckGroup::GROUP_NO_GROUP,
-                    };
+                    EnemyDrop(locKey, scene.first, layer.first, room.first, entry.first, std::move(name), {},
+                              SpoilerCollectionCheck(), SpoilerCollectionCheckGroup::GROUP_NO_GROUP);
                     AddLocation(locKey);
                     enemyIdx++;
-                    sceneEnemyIdx++;
                 }
             }
         }

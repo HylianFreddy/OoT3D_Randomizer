@@ -7,12 +7,13 @@
 typedef union ItemOverride_Key {
     u32 all;
     struct {
-        char pad_;
-        u8 scene;
         u8 type;
+        u8 scene;
+        u8 extra;
         u8 flag;
     };
 } ItemOverride_Key;
+_Static_assert(sizeof(ItemOverride_Key) == 4, "ItemOverride_Key size");
 
 typedef union ItemOverride_Value {
     u32 all;
