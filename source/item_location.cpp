@@ -75,7 +75,7 @@ void ItemLocation::InitEnemyDrops(void) {
 }
 
 void ItemLocation::OnInit(void) {
-    if (type > ItemLocationType::_ItemLocEnd_) {
+    if (!IsMappedToItemOverride()) {
         return; // Ignore locations not mapped to Item Overrides
     }
 
@@ -259,7 +259,10 @@ void AddExcludedOptions() {
 void CreateItemOverrides() {
     PlacementLog_Msg("NOW CREATING OVERRIDES\n\n");
     for (LocationKey locKey : allLocations) {
-        auto loc               = Location(locKey);
+        auto loc = Location(locKey);
+        if (!loc->IsMappedToItemOverride()) {
+            continue;
+        }
         ItemOverride_Value val = ItemTable(loc->GetPlacedItemKey()).Value();
         // If this is an ice trap in a shop, change the name based on what the model will look like
         if (loc->GetPlacedItemKey() == ICE_TRAP && loc->IsCategory(Category::cShop)) {

@@ -148,6 +148,10 @@ class ItemLocation {
         return flag;
     }
 
+    bool IsMappedToItemOverride() const {
+        return type <= ItemLocationType::_ItemLocEnd_;
+    }
+
     bool IsAddedToPool() const {
         return addedToPool;
     }
