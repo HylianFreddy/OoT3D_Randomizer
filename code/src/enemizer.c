@@ -39,7 +39,7 @@ void Enemizer_Init(void) {
         return;
     }
 
-    while (rEnemyOverrides[rEnemyOverrides_Count].enemyId != ENEMY_INVALID) {
+    while (rEnemyOverrides[rEnemyOverrides_Count].vanillaId != ENEMY_INVALID) {
         rEnemyOverrides_Count++;
     }
 
