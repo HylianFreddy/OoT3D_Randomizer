@@ -65,7 +65,9 @@ void EnEncount1_rUpdate(Actor* thisx, GlobalContext* globalCtx) {
                     this->curNumSpawn--;
                 }
                 // Increase kill counter if enemy is dead.
-                if (spawnedEnemy->colChkInfo.health == 0 ||
+                // Some enemies like Gohma Larvae use health as a signed integer, so we cast it to s8
+                // (no enemy should have more than 127 health points anyway).
+                if ((s8)spawnedEnemy->colChkInfo.health <= 0 ||
                     (spawnedEnemy->id == ACTOR_BABY_DODONGO &&
                      ((EnDodojr*)spawnedEnemy)->actionFunc == EnDodojr_DropItem) ||
                     (spawnedEnemy->id == ACTOR_SHABOM && ((EnBubble*)spawnedEnemy)->actionFunc == EnBubble_Pop)) {
