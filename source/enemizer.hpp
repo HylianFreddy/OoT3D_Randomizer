@@ -1,14 +1,14 @@
 #pragma once
 
-#include "s_enemizer.h"
-
-#include <string>
-#include <vector>
-#include <unordered_map>
-#include <algorithm>
-
 #include "debug.hpp"
 #include "settings.hpp"
+
+#include "s_enemizer.h"
+
+#include <algorithm>
+#include <string>
+#include <unordered_map>
+#include <vector>
 
 namespace Enemizer {
 
@@ -84,6 +84,9 @@ extern EnemyLocationsMap enemyLocations;
 
 void InitEnemyTypes(void);
 void InitEnemyLocations(void);
+void InitEnemyLocations_Overworld(void);
+void InitEnemyLocations_Dungeons_Vanilla(void);
+void InitEnemyLocations_Dungeons_MQ(void);
 void RandomizeEnemies(void);
 void FillPatchOverrides(std::vector<EnemyOverride>& enemyOverrides);
 

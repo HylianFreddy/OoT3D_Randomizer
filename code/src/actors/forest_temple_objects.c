@@ -1,8 +1,9 @@
 #include "forest_temple_objects.h"
-#include "settings.h"
+
+#include "actor.h"
 #include "enemizer.h"
 #include "savefile.h"
-#include "actor.h"
+#include "settings.h"
 
 /*-------------------------------
 |          BgMoriBigst          |

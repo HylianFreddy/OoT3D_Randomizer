@@ -1,19 +1,19 @@
-#include "z3D/z3D.h"
-#include "objects.h"
-#include "custom_models.h"
-#include "settings.h"
 #include "player.h"
-#include "settings.h"
-#include "fairy.h"
-#include "icetrap.h"
+
 #include "arrow.h"
-#include "grotto.h"
-#include "item_override.h"
-#include "input.h"
 #include "colors.h"
-#include "gloom.h"
-#include "savefile.h"
+#include "custom_models.h"
 #include "effects.h"
+#include "fairy.h"
+#include "gloom.h"
+#include "grotto.h"
+#include "icetrap.h"
+#include "input.h"
+#include "item_override.h"
+#include "objects.h"
+#include "savefile.h"
+#include "settings.h"
+#include "z3D/z3D.h"
 
 void PlayerActor_Init(Actor* thisx, GlobalContext* globalCtx);
 void PlayerActor_Update(Actor* thisx, GlobalContext* globalCtx);
@@ -65,7 +65,8 @@ void** Player_EditAndRetrieveCMB(ZARInfo* zarInfo, u32 objModelIdx) {
 }
 
 void* Player_GetCustomTunicCMAB(ZARInfo* originalZarInfo, u32 originalIndex) {
-    if (gSettingsContext.customTunicColors == OFF || gActorOverlayTable[0].initInfo->objectId == OBJECT_LINK_OPENING) {
+    if (gSettingsContext.customTunicColors == OFF ||
+        gActorOverlayTable[ACTOR_PLAYER].profile->objectId == OBJECT_LINK_OPENING) {
         return ZAR_GetCMABByIndex(originalZarInfo, originalIndex);
     }
     return Object_GetCMABByIndex(OBJECT_CUSTOM_GENERAL_ASSETS,
@@ -99,7 +100,7 @@ void PlayerActor_rInit(Actor* thisx, GlobalContext* globalCtx) {
         PLAYER->currentMask = storedMask;
     }
     if (gSettingsContext.hookshotAsChild) {
-        gActorOverlayTable[ACTOR_HOOKSHOT].initInfo->objectId = (gSaveContext.linkAge == 1 ? 0x1 : 0x14);
+        gActorOverlayTable[ACTOR_HOOKSHOT].profile->objectId = (gSaveContext.linkAge == 1 ? 0x1 : 0x14);
     }
     // Trail duration is overwritten here because Grezzo decided to adjust the value for framerate by setting it to 6 in
     // the Player init function instead of changing the static initialization data.

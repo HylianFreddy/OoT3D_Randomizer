@@ -1,8 +1,35 @@
 #include "enemizer.hpp"
+
+#include "dungeon.hpp"
+#include "logic.hpp"
 #include "random.hpp"
 #include "settings.hpp"
 
+#include "s_enemy_table.h"
+#include "s_scene_id.h"
+
+using namespace Logic;
+
 namespace Enemizer {
+
+EnemyType enemyTypes[ENEMY_MAX]  = {};
+EnemyLocationsMap enemyLocations = {};
+
+void InitEnemyTypes(void) {
+#define X(_enemyId, _name, _actorId, _possibleParams, _soulVar, _validLocTypes)                                        \
+    enemyTypes[_enemyId] = EnemyType(_enemyId, _name, &_soulVar, sizeof(_possibleParams) / sizeof(_possibleParams[0]), \
+                                     std::vector<LocType> _validLocTypes);
+    ENEMY_TABLE
+#undef X
+};
+
+void InitEnemyLocations(void) {
+    enemyLocations.clear();
+
+    InitEnemyLocations_Overworld();
+    InitEnemyLocations_Dungeons_Vanilla();
+    InitEnemyLocations_Dungeons_MQ();
+}
 
 static void AssignRandomEnemy(EnemyLocation& loc) {
     std::vector<u8> enemyOptions;

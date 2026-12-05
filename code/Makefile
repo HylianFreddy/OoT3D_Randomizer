@@ -30,12 +30,10 @@ PYTHON := $(shell command -v python3 > /dev/null 2>&1 && echo python3 || echo py
 #     - icon.png
 #     - <libctru folder>/default_icon.png
 #---------------------------------------------------------------------------------
-# TARGET	Defined below
+# TARGET, SOURCES, INCLUDES are defined below
 BUILD		:=	build
-SOURCES		:=	$(sort $(dir $(wildcard src/*/ src/ ../shared/)))
-DATA		:=	data
-INCLUDES	:=	include $(SOURCES)
-#ROMFS		:=	romfs
+SOURCE_DIRS	:=	../shared src
+INCLUDE_DIRS:=	include
 
 #---------------------------------------------------------------------------------
 # options for code generation
@@ -45,17 +43,16 @@ ARCH	:=	-march=armv6k -mtune=mpcore -mfloat-abi=softfp -mtp=soft -mfpu=vfpv2
 
 CFLAGS	:=	-g -Wall -mword-relocations -D DEBUG \
 			-fomit-frame-pointer -ffunction-sections \
-			-fdiagnostics-color=always $(ARCH)
+			-fdiagnostics-color=always $(ARCH) \
+			$(INCLUDE) -DARM11 -D_3DS
 
-CFLAGS	+=	$(INCLUDE) -DARM11 -D_3DS
-
-CXXFLAGS	:= $(CFLAGS) -fno-rtti -fno-exceptions -std=gnu++11
+CXXFLAGS:= $(CFLAGS) -fno-rtti -fno-exceptions -std=gnu++11
 
 LINK_SCRIPT	:= oot.ld
 
-LDFLAGS	=	-g $(ARCH) -Wl,-Map,$(notdir $*.map) -T $(TOPDIR)/$(LINK_SCRIPT) -lgcc
+ASFLAGS	:=	-g $(ARCH)
 
-ASFLAGS	+=	-g $(ARCH)
+LDFLAGS	=	-g $(ARCH) -Wl,-Map,$(notdir $*.map) -T $(TOPDIR)/$(LINK_SCRIPT) -lgcc
 
 LIBS	:=	-lgcc
 
@@ -75,7 +72,7 @@ UNSELECTED_REGIONS	:=	$(subst $(REGION),,$(VALID_REGIONS))
 LDFLAGS +=	-Wl,--defsym,_LD_$(REGION)=1 $(foreach region,$(UNSELECTED_REGIONS),-Wl,--defsym,_LD_$(region)=0)
 
 # Define target filename with region name
-TARGET		:=	basecode_$(REGION)
+TARGET	:=	basecode_$(REGION)
 
 
 # Debug-specific flags
@@ -89,7 +86,7 @@ endif
 # list of directories containing libraries, this must be the top level containing
 # include and lib
 #---------------------------------------------------------------------------------
-LIBDIRS	:= $(DEVKITARM) include/citro3d
+LIBDIRS	:= $(CTRULIB)
 
 
 #---------------------------------------------------------------------------------
@@ -99,11 +96,14 @@ LIBDIRS	:= $(DEVKITARM) include/citro3d
 ifneq ($(BUILD),$(notdir $(CURDIR)))
 #---------------------------------------------------------------------------------
 
+SOURCES	:=	$(shell find $(SOURCE_DIRS) -type d)
+INCLUDES:=	$(INCLUDE_DIRS) $(SOURCES)
+
 export OUTPUT	:=	$(CURDIR)/$(TARGET)
 export TOPDIR	:=	$(CURDIR)
 
 export VPATH	:=	$(foreach dir,$(SOURCES),$(CURDIR)/$(dir)) \
-			$(foreach dir,$(DATA),$(CURDIR)/$(dir))
+					$(foreach dir,$(DATA),$(CURDIR)/$(dir))
 
 export DEPSDIR	:=	$(CURDIR)/$(BUILD)
 

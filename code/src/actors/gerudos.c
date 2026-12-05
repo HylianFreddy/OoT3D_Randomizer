@@ -1,9 +1,9 @@
-#include "z3D/z3D.h"
-#include "settings.h"
-#include "enemizer.h"
-#include "actor.h"
-
 #include "gerudos.h"
+
+#include "actor.h"
+#include "enemizer.h"
+#include "settings.h"
+#include "z3D/z3D.h"
 
 Bool Gerudo_IsFriendly(void) {
     if (gSettingsContext.gerudoFriendship == GERUDOFRIENDSHIP_TOKEN) {
@@ -29,7 +29,7 @@ void EnGe1_rInit(Actor* thisx, GlobalContext* globalCtx) {
     if ((self->actor.params & 0xFF) == GE1_TYPE_GATE_OPERATOR) {
         if (gSettingsContext.shuffleGerudoToken || gSettingsContext.shuffleOverworldEntrances
             /* || gSettingsContext.shuffleInteriorEntrances || gSettingsContexts.shuffleSpawnPositions*/) {
-            Actor_Spawn(&globalCtx->actorCtx, globalCtx, ACTOR_GERUDO, -1358.0f, 88.0f, -3018.0f, 0, 0x95B0, 0,
+            Actor_Spawn(&globalCtx->actorCtx, globalCtx, ACTOR_GERUDO_WHITE, -1358.0f, 88.0f, -3018.0f, 0, 0x95B0, 0,
                         0x0300 | GE1_TYPE_EXTRA_GATE_OPERATOR, FALSE);
         }
     } else if ((self->actor.params & 0xFF) == GE1_TYPE_EXTRA_GATE_OPERATOR) {

@@ -1,21 +1,23 @@
-#include <3ds.h>
-
-#include "menu.hpp"
-#include "hint_list.hpp"
-#include "item_list.hpp"
+#include "enemizer.hpp"
+#include "hints.hpp"
+#include "item.hpp"
 #include "item_location.hpp"
 #include "location_access.hpp"
+#include "menu.hpp"
 #include "music.hpp"
-#include "enemizer.hpp"
+#include "shops.hpp"
+
+#include <3ds.h>
 
 #define TICKS_PER_SEC 268123480.0
 
 int main() {
     GfxInit();
-    HintTable_Init();
-    ItemTable_Init();
-    LocationTable_Init();
+    HintText::InitTable();
+    Item::InitTable();
+    ItemLocation::InitTable();
     Enemizer::InitEnemyTypes();
+    InitTrickNames();
     MenuInit();
 
     u64 initialHoldTime = svcGetSystemTick();

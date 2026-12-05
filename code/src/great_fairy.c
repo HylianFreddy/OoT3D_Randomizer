@@ -1,5 +1,6 @@
-#include "z3D/z3D.h"
 #include "great_fairy.h"
+
+#include "z3D/z3D.h"
 
 void BgDyYoseizo_Init(Actor* thisx, GlobalContext* globalCtx);
 void BgDyYoseizo_Draw(Actor* thisx, GlobalContext* globalCtx);

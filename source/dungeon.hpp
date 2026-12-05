@@ -1,11 +1,13 @@
 #pragma once
 
+#include "keys.hpp"
+
+#include "s_settings.h"
+
 #include <3ds.h>
 #include <array>
 #include <string>
 #include <vector>
-
-#include "keys.hpp"
 
 namespace Dungeon {
 class DungeonInfo {
@@ -109,7 +111,7 @@ extern DungeonInfo IceCavern;
 extern DungeonInfo GerudoTrainingGrounds;
 extern DungeonInfo GanonsCastle;
 
-using DungeonArray = std::array<DungeonInfo*, 12>;
+using DungeonArray = std::array<DungeonInfo*, DUNGEON_COUNT>;
 
 extern const DungeonArray dungeonList;
 } // namespace Dungeon

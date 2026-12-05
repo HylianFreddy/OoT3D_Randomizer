@@ -1,14 +1,15 @@
-#include "s_item.h"
-
 #include "item_pool.hpp"
+
 #include "dungeon.hpp"
 #include "fill.hpp"
-#include "item_list.hpp"
+#include "item.hpp"
 #include "item_location.hpp"
 #include "pool_functions.hpp"
 #include "random.hpp"
 #include "settings.hpp"
 #include "spoiler_log.hpp"
+
+#include "s_item.h"
 
 #include <vector>
 
@@ -984,7 +985,7 @@ void GenerateItemPool() {
             bottles.erase(bigPoeBottle);
         }
     }
-    IceTrapModels.push_back(ItemTable(RandomElement(bottles)).GetItemID()); // Get one random bottle type for ice traps
+    IceTrapModels.push_back(ItemTable(RandomElement(bottles)).GetGiId()); // Get one random bottle type for ice traps
     for (u8 i = 0; i < bottleCount; i++) {
         if (i >= rutoBottles) {
             if ((i == bottleCount - 1) && ShuffleMerchants.IsNot(SHUFFLEMERCHANTS_OFF)) {

@@ -1,27 +1,26 @@
 #include "fill.hpp"
 
 #include "custom_messages.hpp"
+#include "debug.hpp"
 #include "dungeon.hpp"
+#include "enemizer.hpp"
+#include "entrance.hpp"
+#include "hints.hpp"
 #include "item_location.hpp"
 #include "item_pool.hpp"
 #include "location_access.hpp"
 #include "logic.hpp"
+#include "ocarina_notes.hpp"
 #include "random.hpp"
+#include "shops.hpp"
 #include "spoiler_log.hpp"
 #include "starting_inventory.hpp"
-#include "hints.hpp"
-#include "hint_list.hpp"
-#include "entrance.hpp"
-#include "shops.hpp"
-#include "debug.hpp"
-#include "enemizer.hpp"
-#include "ocarina_notes.hpp"
 
 #include "s_dungeon.h"
 
-#include <vector>
-#include <unistd.h>
 #include <list>
+#include <unistd.h>
+#include <vector>
 
 using namespace CustomMessages;
 using namespace Logic;
@@ -737,7 +736,7 @@ static void RandomizeDungeonRewards() {
         0x00000010, // Shadow Medallion
         0x00000020, // Light Medallion
     };
-    int baseOffset = ItemTable(KOKIRI_EMERALD).GetItemID();
+    u16 baseOffset = ItemTable(KOKIRI_EMERALD).GetGiId();
 
     // End of Dungeons includes Link's Pocket
     if (ShuffleRewards.Is(REWARDSHUFFLE_END_OF_DUNGEON)) {
@@ -765,7 +764,7 @@ static void RandomizeDungeonRewards() {
 
             s32 rewardId;
             if (loc->GetPlacedItemKey() != NONE) {
-                rewardId = loc->GetPlacedItem().GetItemID() - baseOffset;
+                rewardId = loc->GetPlacedItem().GetGiId() - baseOffset;
             } else {
                 // Dungeon reward locations might not have an item placed yet if some reward items
                 // were added to the starting inventory.
@@ -792,7 +791,7 @@ static void RandomizeDungeonRewards() {
         }
         ItemKey startingReward = RandomElement(rewards, true);
 
-        LinksPocketRewardBitMask = bitMaskTable[ItemTable(startingReward).GetItemID() - baseOffset];
+        LinksPocketRewardBitMask = bitMaskTable[ItemTable(startingReward).GetGiId() - baseOffset];
         PlaceItemInLocation(LINKS_POCKET, startingReward);
         // erase the stone/medallion from the Item Pool
         FilterAndEraseFromPool(ItemPool, [startingReward](const ItemKey i) { return i == startingReward; });
@@ -1060,7 +1059,11 @@ int Fill() {
             if (Shopsanity.IsNot(SHOPSANITY_ZERO)) { // Shopsanity 1-4, random
                 // Initialize NonShopItems
                 ItemAndPrice init;
-                init.Name           = Text{ "No Item", "Pas d'objet", "Sin objeto", "Nessun Oggetto", "Deutsch" };
+                init.Name           = Text({ .english = "No Item",
+                                             .french  = "Pas d'objet",
+                                             .spanish = "Sin objeto",
+                                             .italian = "Nessun Oggetto",
+                                             .german  = "Deutsch" });
                 init.Price          = -1;
                 init.Repurchaseable = false;
                 NonShopItems.assign(32, init);

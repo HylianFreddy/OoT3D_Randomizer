@@ -1,24 +1,25 @@
 #include "gold_skulltulas.hpp"
+
 #include "random.hpp"
 
 #include <unordered_map>
 
 using namespace GoldSkulltulas;
 
-GsLocData::GsLocData(AreaKey areaKey_, GsScene scene_, Room room_, std::vector<ConditionFn> logic_)
+GsLocData::GsLocData(AreaKey areaKey_, GsScene scene_, Room room_, LogicConditions logic_)
     : areaKey(areaKey_), description(""), scene(scene_), room(room_), timeCondition(), settingRequirements(nullptr),
       posRot(), logic(logic_) {
 }
 
 GsLocData::GsLocData(AreaKey areaKey_, std::string_view description_, GsTimeCondition timeCondition_,
-                     SettingRequirements settingRequirements_, PosRot posRot_, std::vector<ConditionFn> logic_)
+                     SettingRequirements settingRequirements_, PosRot posRot_, LogicConditions logic_)
     : areaKey(areaKey_), description(description_), scene(-1), room(-1), timeCondition(timeCondition_),
       settingRequirements(settingRequirements_), posRot(posRot_), logic(logic_) {
 }
 
 GsLocData::GsLocData(AreaKey areaKey_, std::string_view description_, GsScene scene_, Room room_,
                      GsTimeCondition timeCondition_, SettingRequirements settingRequirements_, PosRot posRot_,
-                     std::vector<ConditionFn> logic_)
+                     LogicConditions logic_)
     : areaKey(areaKey_), description(description_), scene(scene_), room(room_), timeCondition(timeCondition_),
       settingRequirements(settingRequirements_), posRot(posRot_), logic(logic_) {
 }
@@ -44,7 +45,7 @@ void GoldSkulltulaData::SetLocation() {
     }
 
     if (!Settings::RandomGsLocations) {
-        AreaTable(originalLocation.areaKey)->AddLocation(LocationAccess(locationKey, originalLocation.logic));
+        AreaTable(originalLocation.areaKey)->AddLocation(LocationAccess(locationKey, { originalLocation.logic }));
         return;
     }
 
@@ -70,7 +71,7 @@ void GoldSkulltulaData::SetLocation() {
     }
 
     auto logic = assignedLocation->logic;
-    if (logic.empty()) {
+    if (logic.glitchless == nullptr && logic.glitched == nullptr) {
         logic = originalLocation.logic;
     }
     auto scene = assignedLocation->scene;

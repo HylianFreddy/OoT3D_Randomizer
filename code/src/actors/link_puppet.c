@@ -1,10 +1,11 @@
+#include "link_puppet.h"
+
+#include "custom_models.h"
+#include "objects.h"
+#include "settings.h"
+
 #include <stddef.h>
 #include <string.h>
-
-#include "link_puppet.h"
-#include "objects.h"
-#include "custom_models.h"
-#include "settings.h"
 
 // Draw at most three extra Links. More can cause graphical issues that persist until game restart.
 #define MAX_PUPPETS_AT_ONCE 3
@@ -14,7 +15,7 @@ void EnLinkPuppet_Destroy(Actor* thisx, GlobalContext* globalCtx);
 void EnLinkPuppet_Update(Actor* thisx, GlobalContext* globalCtx);
 void EnLinkPuppet_Draw(Actor* thisx, GlobalContext* globalCtx);
 
-ActorInit EnLinkPuppet_InitVars = {
+ActorProfile EnLinkPuppet_InitVars = {
     0x1,           // ID
     ACTORTYPE_NPC, // Type
     0xFF,          // Room

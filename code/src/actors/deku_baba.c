@@ -1,7 +1,8 @@
 #include "deku_baba.h"
+
 #include "actor.h"
-#include "settings.h"
 #include "enemizer.h"
+#include "settings.h"
 
 /*-------------------------------
 |           EnDekubaba          |
